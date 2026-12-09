@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
-import { SAMPLE_ITEMS } from './sampleItems'
 import './App.css'
 
 const STATUSES = ['rendelni kell', 'megrendelve', 'megérkezett']
@@ -144,14 +143,6 @@ function Items({ session }) {
     load()
   }
 
-  async function addSamples() {
-    setError('')
-    const rows = SAMPLE_ITEMS.map(([name, quantity, status, responsible]) => ({ name, quantity, status, responsible }))
-    const { error } = await supabase.from('items').insert(rows)
-    if (error) setError(error.message)
-    else load()
-  }
-
   async function saveQuantity(id, quantity) {
     const prev = items
     setItems((list) => list.map((i) => (i.id === id ? { ...i, quantity } : i)))
@@ -244,7 +235,6 @@ function Items({ session }) {
         <input type="number" min="1" value={quantity} onChange={(e) => setQuantity(Number(e.target.value))} required aria-label="Mennyiség" />
         <input className="resp-add" list="people" placeholder="Felelős (nem kötelező)" value={responsible} onChange={(e) => setResponsible(e.target.value)} />
         <button type="submit">+ Felvétel</button>
-        <button type="button" className="ghost" onClick={addSamples}>🏭 Gyártó cég minta lista</button>
       </form>
 
       <datalist id="people">{people.map((p) => <option key={p} value={p} />)}</datalist>
