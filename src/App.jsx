@@ -256,21 +256,43 @@ function Items({ session }) {
         <button role="tab" aria-selected={view === 'lista'} className={view === 'lista' ? 'tab active' : 'tab'} onClick={() => changeView('lista')}>☰ Lista</button>
       </div>
 
+      {view === 'lista' && (
+        <select
+          className="sort-mobile"
+          aria-label="Rendezés"
+          value={sort.key ? `${sort.key}:${sort.dir}` : ''}
+          onChange={(e) => {
+            const [key, dir] = e.target.value.split(':')
+            setSort(key ? { key, dir } : { key: null, dir: 'asc' })
+          }}
+        >
+          <option value="">Rendezés: alapértelmezett</option>
+          <option value="name:asc">Megnevezés A→Z</option>
+          <option value="name:desc">Megnevezés Z→A</option>
+          <option value="quantity:asc">Mennyiség növekvő</option>
+          <option value="quantity:desc">Mennyiség csökkenő</option>
+          <option value="responsible:asc">Felelős A→Z</option>
+          <option value="responsible:desc">Felelős Z→A</option>
+          <option value="status:asc">Állapot A→Z</option>
+          <option value="status:desc">Állapot Z→A</option>
+        </select>
+      )}
+
       {view === 'lista' ? (
         <table className="card list">
           <thead><tr><Th k="name">Megnevezés</Th><Th k="quantity">Mennyiség</Th><Th k="responsible">Felelős</Th><Th k="status">Állapot</Th><th></th></tr></thead>
           <tbody>
             {sorted.map((i) => (
               <tr key={i.id}>
-                <td>{i.name}</td>
-                <td><Quantity item={i} onSave={saveQuantity} /></td>
-                <td><Responsible item={i} onSave={saveResponsible} /></td>
-                <td>
+                <td className="c-name">{i.name}</td>
+                <td className="c-qty"><Quantity item={i} onSave={saveQuantity} /></td>
+                <td className="c-resp"><Responsible item={i} onSave={saveResponsible} /></td>
+                <td className="c-status">
                   <select className={`status s${STATUSES.indexOf(i.status)}`} value={i.status} onChange={(e) => setStatus(i.id, e.target.value)}>
                     {STATUSES.map((st, k) => <option key={st} value={st}>{ICONS[k]} {st}</option>)}
                   </select>
                 </td>
-                <td className="del"><button className="ghost danger" onClick={() => deleteItem(i)} aria-label="Törlés" title="Törlés">🗑</button></td>
+                <td className="del c-del"><button className="ghost danger" onClick={() => deleteItem(i)} aria-label="Törlés" title="Törlés">🗑</button></td>
               </tr>
             ))}
             {items.length === 0 && <tr><td colSpan="5" className="empty">Még nincs tétel.</td></tr>}
