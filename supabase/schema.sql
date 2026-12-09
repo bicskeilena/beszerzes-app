@@ -10,17 +10,17 @@ create table public.items (
   created_at timestamptz not null default now()
 );
 
--- Sorszintű biztonság: mindenki csak a saját tételeit látja és módosítja
+-- Sorszintű biztonság (RLS): közös lista, csak belépett felhasználóknak
 alter table public.items enable row level security;
 
-create policy "saját tételek olvasása" on public.items
-  for select using (auth.uid() = user_id);
-create policy "saját tétel felvétele" on public.items
-  for insert with check (auth.uid() = user_id);
-create policy "saját tétel módosítása" on public.items
-  for update using (auth.uid() = user_id);
-create policy "saját tétel törlése" on public.items
-  for delete using (auth.uid() = user_id);
+create policy "közös lista olvasása" on public.items
+  for select to authenticated using (true);
+create policy "tétel felvétele" on public.items
+  for insert to authenticated with check (auth.uid() = user_id);
+create policy "tétel módosítása" on public.items
+  for update to authenticated using (true) with check (true);
+create policy "tétel törlése" on public.items
+  for delete to authenticated using (true);
 
 -- Az újabb Supabase-projekteknél a belépett felhasználóknak külön jogot kell adni
 grant select, insert, update, delete on public.items to authenticated;
