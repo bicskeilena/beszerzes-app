@@ -24,3 +24,6 @@ create policy "saját tétel törlése" on public.items
 
 -- Az újabb Supabase-projekteknél a belépett felhasználóknak külön jogot kell adni
 grant select, insert, update, delete on public.items to authenticated;
+
+-- Felelős személy (szabad szöveg), nem kötelező
+alter table public.items add column if not exists responsible text;

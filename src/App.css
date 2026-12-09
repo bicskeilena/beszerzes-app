@@ -45,11 +45,30 @@ button.ghost:disabled { opacity: .35; cursor: default; }
 .tab.active { background: #fff; color: #111827; box-shadow: 0 1px 2px rgba(16,24,40,.12); }
 .tab:hover { filter: none; }
 
-table.list { width: 100%; border-collapse: collapse; padding: 8px 18px; }
-.list th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 10px 8px; border-bottom: 1px solid var(--line); }
-.list td { padding: 12px 8px; border-bottom: 1px solid #f0f1f5; }
+table.list { width: 100%; border-collapse: collapse; padding: 0; overflow: hidden; }
+.list th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 14px 20px 10px; border-bottom: 1px solid var(--line); }
+.list td { padding: 14px 20px; border-bottom: 1px solid #f0f1f5; }
 .list tr:last-child td { border-bottom: 0; }
 .status { padding: 6px 10px; border: 1px solid transparent; border-radius: 999px; font: inherit; font-weight: 600; }
 .s0 { background: #fee2e2; color: #991b1b; } .s1 { background: #fef3c7; color: #92400e; } .s2 { background: #dcfce7; color: #166534; }
 
 input, button, select { font-family: inherit; }
+
+button.ghost.danger:hover { background: #fee2e2; filter: none; }
+.list td.del { text-align: right; width: 1%; white-space: nowrap; }
+.item-actions .danger { margin-right: auto; }
+
+.resp { padding: 6px 10px; border: 1px solid transparent; background: #f6f7fb; border-radius: 8px; font-size: 14px; width: 100%; max-width: 180px; box-sizing: border-box; }
+.resp:hover { border-color: #d5d8e0; }
+.item .resp { margin-top: 8px; max-width: none; }
+.resp-add { width: 190px; }
+
+.qty-edit { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
+.qty-input { width: 76px; padding: 6px 8px; border: 1px solid transparent; background: #f6f7fb; border-radius: 8px; font-size: 14px; color: #111827; box-sizing: border-box; }
+.qty-input:hover { border-color: #d5d8e0; }
+
+.list th { padding: 6px 12px; }
+.sortbtn { background: none; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding: 8px 8px; border-radius: 6px; font-weight: 600; }
+.sortbtn:hover { background: #f1f3f8; filter: none; }
+.sortbtn.active { color: var(--blue); }
+.sortbtn .arrow { font-size: 10px; margin-left: 2px; }
